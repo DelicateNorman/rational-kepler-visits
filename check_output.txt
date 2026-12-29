@@ -1,0 +1,5 @@
+Prime exponents and norm thresholds passed
+All fifteen single-polygon obstructions passed
+Thirty visits span 47/30 turns, all moments vanish, rank 13 modulo 31
+Rejected lift changes and deletions 48
+Unique modular survivor among 262144 lift patterns
