@@ -20,7 +20,7 @@ cat >build/preamble.tex <<'TEX'
 \titleformat{\subsubsection}{\color{sea}\large\bfseries}{}{0pt}{}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\color{sea}Keplerian radial velocities \quad / \quad Equal visits}
-\fancyhead[R]{\small\sffamily\color{ink}Zhang and Cui \quad / \quad 29 December 2026}
+\fancyhead[R]{\small\sffamily\color{ink}Zhang and Cui \quad / \quad Revised 31 December 2026}
 \fancyfoot[R]{\sffamily\thepage}
 \newcommand{\tightlist}{\setlength{\itemsep}{0pt}}
 \renewcommand{\labelitemi}{$\bullet$}

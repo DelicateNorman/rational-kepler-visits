@@ -1,0 +1,4 @@
+D=49: the old inference fails for P7 alone and outside the size bound for both tests
+L = 1 class identities passed, deletions and weight changes detected
+L = 7 class identities passed, deletions and weight changes detected
+L = 49 class identities passed, deletions and weight changes detected

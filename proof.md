@@ -13,7 +13,7 @@ Its span is $47/30$ turns. Centering it and multiplying by $2\pi$ gives times in
 
 Our [original note](https://github.com/DelicateNorman/kepler-velocity-visits/blob/842ae375042f2d05c29ebd028b8b7d71036b3d19/proof.tex) contains a real-time schedule with 28 visits. Thus even that schedule, and every possible improvement on its count, must use at least one irrational time difference in turns. This distinction concerns exact attainment. There is no assertion about approximation by fine grids.
 
-[Denis Titov, #11011](https://github.com/DTitovAI/physics-commons-research/blob/cc590d6e27206b26dd02b0974d1c2b5814f07d9c/pc-91063/proof.md) and [Yue Ma, #12654](https://github.com/yuema137/physics-commons-tasks/blob/5960165ed071ed4ada4dc41c447eda1ac85ed73e/results/pc-091063-velocity-visits/visits.md) excluded 22 and 23 visits in the unrestricted problem. The bounds there remain $24\le N_*\le28$.
+[Denis Titov, #11011](https://github.com/DTitovAI/physics-commons-research/blob/cc590d6e27206b26dd02b0974d1c2b5814f07d9c/pc-91063/proof.md) and [Yue Ma, #12654](https://github.com/yuema137/physics-commons-tasks/blob/5960165ed071ed4ada4dc41c447eda1ac85ed73e/results/pc-091063-velocity-visits/visits.md) excluded 22 and 23 visits in the unrestricted problem. Together these results give $24\le N_*\le28$.
 
 The main step below is to force the missing first moment to vanish. We separate residue classes at the prime 7 and apply norm estimates to the individual groups. The same residue argument supplies three further missing moments.
 
@@ -139,15 +139,43 @@ If one of the seven groups is empty then **each** group in that class separately
 
 ## Combining the classes
 
-The two global seventh-order equations give
+We first separate the seventh-order equations. Take $c_j=1$ for all $j$, or $c_j=n_j$ for all $j$. Put $L=7^{a-1}$ and
 $$
-                    \sum_j\beta_j=\sum_j n_j\beta_j=0,               \tag{5}
+ C_r=\sum_{n_j\equiv r\bmod L} c_j\beta_j^7,\qquad
+ G(X)=\sum_{r=0}^{L-1} C_r X^r .
 $$
-by applying the inverse of the automorphism $\xi\mapsto\xi^7$ to the equations for the seventh powers. We prove that every group has zero first sum of $\beta$ values. Otherwise (5) requires at least two such groups with nonzero sums.
+Then $G(\omega^7)=0$ by (1), clearing the denominator in the weighted case. At most four classes modulo $L$ are occupied. Indeed each occupied class costs at least seven visits by the two cases above, and $N\le30$.
+
+For $a=1$ the polynomial is constant, hence zero. For $a\ge2$ put $h=7^{a-2}$, so $L=7h$. The root $\omega^7$ has order $L$. Its minimal polynomial over $\mathbb Q(\xi)$ is
+$$
+ \Phi_L(X)=\sum_{s=0}^6 X^{sh}
+$$
+since the extension degree is $\varphi(dL)/\varphi(d)=\varphi(L)$ by coprimality. If $G\ne0$ then $G=\Phi_L H$ with $\deg H<h$. The seven shifted copies of $H$ have disjoint supports, forcing at least seven nonzero coefficients of $G$. This contradicts the four-class bound.
+
+Thus all $C_r$ vanish for both weights. Summing over $r$ and applying the inverse of $\xi\mapsto\xi^7$ in $\mathbb Q(\xi)$, valid since $7\nmid d$, gives
+$$
+                    \sum_j\beta_j=\sum_j n_j\beta_j=0.               \tag{5}
+$$
+
+\newpage
+
+## First sums in the groups
+
+We prove that every group has zero first sum of $\beta$ values. Otherwise (5) requires at least two such groups with nonzero sums.
 
 If a full class is present this is impossible. Two nonzero groups inside it would cost at least $10+10+5\cdot3=35$ visits. A second full class costs another 21 visits, and a nonzero group outside the full class costs at least 14.
 
-With no full class, the two groups must have at least fourteen visits each. There is no room for another occupied group. Let $r_1,r_2$ be the distinct residues of the two groups modulo $7^a$, and write their first sums as $S,-S$. By (5), $(r_1-r_2)S\in7^a\mathbb Z[\xi]$, hence $S$ is divisible by 7. Independently the factors for $2,3,5$ in (3) give divisibility of the absolute field norm by powers of those primes. Thus $\mathcal N(S)\ge7A>16$, impossible since each of the two groups has size at most 16. This proves the assertion.
+With no full class, the two groups must have at least fourteen visits each. There is no room for another occupied group. Let $r_1,r_2$ be the distinct residues of the two groups modulo $7^a$, and write their first sums as $S,-S$. Reduce the second identity in (5) modulo $7^a\mathbb Z[\xi]$. This gives
+$$
+                  (r_1-r_2)S\in7^a\mathbb Z[\xi].
+$$
+Write $r_1-r_2=7^b v$ where $b<a$ and $7\nmid v$. After cancelling $7^b$, Bézout's identity for $v,7$ gives $S\in7\mathbb Z[\xi]$.
+
+To combine this with (3), put $K=\mathbb Q(\xi)$ and $f=[K:\mathbb Q]$. The nonzero integer $|N_{K/\mathbb Q}(S)|$ is divisible by $7^f$. By the monic factor divisions in Section 2, its factors at $2,3,5$ have product at least $A^f$. Those primes are distinct from 7, so
+$$
+                       \mathcal N(S)\ge 7 A>16 .
+$$
+But each group has at most $30-14=16$ visits, so every conjugate of $S$ has modulus at most 16. This proves the assertion.
 
 \newpage
 
@@ -180,7 +208,7 @@ This follows by differentiating the finite geometric sum. It cannot vanish if $\
 
 ## A residue for two polygons
 
-For the two 15-gons let $w=e^{2\pi i(\alpha_2-\alpha_1)}$ denote the ratio of the initial phases. Take $k=5$ so $zeta_k$ has order three. For each polygon call the bracket above multiplied by $1-zeta_k$ the number $B_{i,k}$. It is an algebraic integer congruent to $-1$ modulo the prime ideal generated by $1-zeta_k$. The residue field is $mathbb F_3$ by $Phi_3(1)=3$. In particular both brackets are nonzero. Adding the two weighted sums gives
+For the two 15-gons let $w=e^{2\pi i(\alpha_2-\alpha_1)}$ denote the ratio of the initial phases. Take $k=5$ so $\zeta_k$ has order three. For each polygon call the bracket above multiplied by $1-\zeta_k$ the number $B_{i,k}$. It is an algebraic integer congruent to $-1$ modulo the prime ideal generated by $1-\zeta_k$. The residue field is $\mathbb F_3$ by $\Phi_3(1)=3$. In particular both brackets are nonzero. Adding the two weighted sums gives
 $$
                      w^5=-B_{1,5}/B_{2,5}.
 $$
@@ -228,6 +256,6 @@ The full rank and the moment tests now give exact fifth-order attainment by the 
 
 ## Independent arithmetic checks
 
-The accompanying [check.py](check.py) verifies the elementary numerical inequalities with integers, checks the ordinary and weighted tests by polynomial division, and checks a rank minor by reduction modulo 31 at a primitive thirtieth root. It also tests changes to the lifts and independently enumerates all $2^{18}$ eligible lift patterns modulo 31. These calculations are optional. No enumeration of a bounded list of possible denominators is used in the proof.
+The accompanying [class_check.py](class_check.py) tests the class argument on exact examples, including the failure of direct removal of the seventh powers. The script [check.py](check.py) verifies the elementary numerical inequalities with integers, checks the ordinary and weighted tests by polynomial division, and checks a rank minor by reduction modulo 31 at a primitive thirtieth root. It also tests changes to the lifts and independently enumerates all $2^{18}$ eligible lift patterns modulo 31. These calculations are optional. No enumeration of a bounded list of possible denominators is used in the proof.
 
-The result settles the restriction to rational time differences. In particular taking larger and larger integer time grids cannot produce exact attainment with 28 visits. It remains possible to approximate real schedules, and the unrestricted minimization question remains open.
+The result settles the restriction to rational time differences. In particular taking larger and larger integer time grids cannot produce exact attainment with 28 visits. The proof leaves the unrestricted minimum undetermined.
